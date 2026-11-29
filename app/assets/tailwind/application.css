@@ -8,16 +8,16 @@
   --font-family-sans: "Inter var", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 
-  /* Accent — the green of the app icon, used for every action and selection */
-  --color-accent: #16a34a;
-  --color-accent-hover: #15803d;
-  --color-accent-soft: #f0fdf4;
-  --color-accent-ring: rgba(22, 163, 74, 0.25);
-  --color-accent-deep: #166534;
+  /* Accent — the lapis blue of the app icon, used for every action and selection */
+  --color-accent: #26619c;
+  --color-accent-hover: #1e4f82;
+  --color-accent-soft: #eef4fb;
+  --color-accent-ring: rgba(38, 97, 156, 0.25);
+  --color-accent-deep: #183f69;
 
   /* Success */
-  --color-success: #16a34a;
-  --color-success-hover: #15803d;
+  --color-success: #26619c;
+  --color-success-hover: #1e4f82;
 
   /* Ink (text) — warm rather than pure black */
   --color-ink: #1c1917;
@@ -99,7 +99,12 @@
     --color-ink: #f5f5f4;
     --color-ink-muted: #a8a29e;
     --color-ink-subtle: #78716c;
-    --color-accent-soft: rgba(22, 163, 74, 0.14);
+    --color-accent: #3f78c0;
+    --color-accent-hover: #5288cc;
+    --color-accent-soft: rgba(63, 120, 192, 0.16);
+    --color-accent-ring: rgba(63, 120, 192, 0.35);
+    --color-success: #3f78c0;
+    --color-success-hover: #5288cc;
   }
   html.dark body {
     background-color: var(--color-canvas);
@@ -139,12 +144,12 @@
     line-height: 1.2;
     background-color: var(--color-accent);
     color: #ffffff;
-    box-shadow: 0 1px 2px rgba(22, 163, 74, 0.25), 0 4px 12px rgba(22, 163, 74, 0.2);
+    box-shadow: 0 1px 2px rgba(38, 97, 156, 0.25), 0 4px 12px rgba(38, 97, 156, 0.2);
   }
   .btn-primary:hover {
     background-color: var(--color-accent-hover);
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(22, 163, 74, 0.3), 0 6px 16px rgba(22, 163, 74, 0.25);
+    box-shadow: 0 2px 4px rgba(38, 97, 156, 0.3), 0 6px 16px rgba(38, 97, 156, 0.25);
   }
   .btn-primary:active { transform: translateY(0); }
 
@@ -165,7 +170,7 @@
     line-height: 1.2;
     background-color: var(--color-success);
     color: #ffffff;
-    box-shadow: 0 1px 2px rgba(22, 163, 74, 0.25), 0 4px 12px rgba(22, 163, 74, 0.18);
+    box-shadow: 0 1px 2px rgba(38, 97, 156, 0.25), 0 4px 12px rgba(38, 97, 156, 0.18);
   }
   .btn-success:hover {
     background-color: var(--color-success-hover);
@@ -291,7 +296,7 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  html.dark .file-list__position { color: #86efac; }
+  html.dark .file-list__position { color: #a9c8ee; }
   .file-list__icon {
     display: inline-flex;
     align-items: center;
@@ -411,7 +416,7 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
-  html.dark .preset__badge { color: #86efac; }
+  html.dark .preset__badge { color: #a9c8ee; }
   /* The sheet drawn on each style card: a landscape sheet holding three pecha pages. */
   .preset__sheet { flex: none; width: 66px; height: 55px; }
   .preset__sheet .sheet-paper { fill: var(--color-canvas-surface); stroke: var(--color-accent); }
@@ -428,7 +433,7 @@
     line-height: 1.5;
   }
   html.dark .preset.is-selected .preset__hint {
-    border-top-color: rgba(22, 163, 74, 0.3);
+    border-top-color: rgba(38, 97, 156, 0.3);
   }
   .preset__hint button {
     appearance: none;
@@ -614,6 +619,6 @@
   .flash-banner--notice .flash-banner__icon { color: var(--color-success); }
   html.dark .flash-banner--alert { border-left-color: #f87171; }
   html.dark .flash-banner--alert .flash-banner__icon { color: #f87171; }
-  html.dark .flash-banner--notice { border-left-color: #4ade80; }
-  html.dark .flash-banner--notice .flash-banner__icon { color: #4ade80; }
+  html.dark .flash-banner--notice { border-left-color: #7fa9de; }
+  html.dark .flash-banner--notice .flash-banner__icon { color: #7fa9de; }
 }
