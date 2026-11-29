@@ -235,6 +235,16 @@ class PdfGenerationTest < ActionDispatch::IntegrationTest
     assert_select ".dropzone", /Glisse un ou plusieurs PDF ici/
   end
 
+  test "should show the Shechen export help in a dialog outside the preset card when showing the upload form" do
+    get root_path
+
+    assert_select "dialog[data-preset-target=helpDialog]" do
+      assert_select "img[alt='TibetDoc export for Shechen']"
+      assert_select "button[data-action*='preset#closeHelp'][aria-label='Close']"
+    end
+    assert_select ".preset dialog", count: 0
+  end
+
   test "should redirect with an error when downloading an unknown token" do
     get download_pdf_path("doesnotexist")
 

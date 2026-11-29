@@ -36,6 +36,7 @@ fr:
       hint: "Pour PDF exporté depuis TibetDoc"
       help_link: "Voir la config d'export →"
       popover_title: "Export TibetDoc pour Shechen"
+      close_aria: "Fermer"
       popover_body_html: "Dans TibetDoc, exporte ton pecha en <strong>Legal</strong>, coche <strong>Show crop marks</strong>, mets <strong>Distance between crops</strong> à <strong>3.35</strong>, et laisse <strong>Two pecha sides per print page</strong> décoché."
     specs:
       three_per_sheet: "3 pages par feuille"

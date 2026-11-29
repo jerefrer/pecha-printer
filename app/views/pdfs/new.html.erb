@@ -167,23 +167,38 @@
                 <% if p[:name] == "shechen" %>
                   <div class="preset__hint">
                     <div><%= t("presets.shechen.hint") %></div>
-                    <button type="button" data-action="click->preset#toggleHelp">
+                    <button type="button" data-action="click->preset#openHelp">
                       <%= t("presets.shechen.help_link") %>
                     </button>
-                  </div>
-                  <div class="popover" data-preset-target="popover" hidden>
-                    <h4 class="m-0 mb-2 text-sm font-semibold"><%= t("presets.shechen.popover_title") %></h4>
-                    <p class="m-0 mb-3 text-[13px] leading-snug text-ink-muted">
-                      <%= raw t("presets.shechen.popover_body_html") %>
-                    </p>
-                    <%= image_tag "tibetdoc-shechen-config.png",
-                          alt: t("presets.shechen.popover_title"),
-                          class: "w-full rounded border border-canvas-border" %>
                   </div>
                 <% end %>
               </div>
             <% end %>
           </div>
+
+          <%# Shechen export help. Kept outside the cards so clicks inside it don't select a preset. %>
+          <dialog class="help-dialog"
+                  aria-labelledby="shechen-help-title"
+                  data-preset-target="helpDialog"
+                  data-action="click->preset#closeHelpOnBackdrop">
+            <div class="help-dialog__content">
+              <div class="flex items-start gap-4">
+                <h2 id="shechen-help-title" class="flex-1 m-0 text-lg font-semibold"><%= t("presets.shechen.popover_title") %></h2>
+                <button type="button"
+                        class="w-8 h-8 -mt-1 -mr-1 inline-flex items-center justify-center rounded-md text-ink-muted hover:text-ink hover:bg-canvas-hover transition-colors"
+                        data-action="click->preset#closeHelp"
+                        aria-label="<%= t('presets.shechen.close_aria') %>">
+                  <%= lucide_icon "x", class: "w-5 h-5" %>
+                </button>
+              </div>
+              <p class="m-0 text-[15px] leading-relaxed text-ink-muted">
+                <%= raw t("presets.shechen.popover_body_html") %>
+              </p>
+              <%= image_tag "tibetdoc-shechen-config.png",
+                    alt: t("presets.shechen.popover_title"),
+                    class: "block w-full h-auto rounded border border-canvas-border" %>
+            </div>
+          </dialog>
         </div>
 
         <%# Custom panel toggle %>

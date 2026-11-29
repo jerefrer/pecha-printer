@@ -37,7 +37,7 @@ const PRESETS = {
 };
 
 export default class extends Controller {
-  static targets = ["card", "popover"];
+  static targets = ["card", "helpDialog"];
   static values = {
     current: { type: String, default: "standard_a4" },
     persisted: { type: Boolean, default: false },
@@ -47,9 +47,7 @@ export default class extends Controller {
     this.form = this.element.closest("form");
     if (!this.form) return;
     this.boundFormChange = (e) => this.onFormChange(e);
-    this.boundDocumentClick = (e) => this.closeHelpOutside(e);
     this.form.addEventListener("change", this.boundFormChange);
-    document.addEventListener("click", this.boundDocumentClick);
 
     if (this.persistedValue) {
       // State C: form is pre-populated with persisted values. Detect which
@@ -66,7 +64,6 @@ export default class extends Controller {
 
   disconnect() {
     this.form.removeEventListener("change", this.boundFormChange);
-    document.removeEventListener("click", this.boundDocumentClick);
   }
 
   select(event) {
@@ -179,17 +176,20 @@ export default class extends Controller {
     });
   }
 
-  toggleHelp(event) {
+  // The Shechen help opens as a modal <dialog>: centered, with a backdrop;
+  // Escape, the close button or a click on the backdrop closes it.
+  openHelp(event) {
     event.preventDefault();
-    event.stopPropagation();
-    if (!this.hasPopoverTarget) return;
-    this.popoverTarget.hidden = !this.popoverTarget.hidden;
+    event.stopPropagation(); // the link sits inside the Shechen card, which would select the preset
+    if (this.hasHelpDialogTarget) this.helpDialogTarget.showModal();
   }
 
-  closeHelpOutside(event) {
-    if (!this.hasPopoverTarget || this.popoverTarget.hidden) return;
-    if (this.popoverTarget.contains(event.target)) return;
-    if (event.target.closest('[data-action*="toggleHelp"]')) return;
-    this.popoverTarget.hidden = true;
+  closeHelp() {
+    this.helpDialogTarget.close();
+  }
+
+  closeHelpOnBackdrop(event) {
+    // Clicks on the content hit its children; only the backdrop hits the dialog itself.
+    if (event.target === this.helpDialogTarget) this.closeHelp();
   }
 }

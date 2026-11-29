@@ -449,21 +449,28 @@
   }
   .preset__hint button:hover { color: var(--color-accent-hover); }
 
-  /* Popover */
-  .popover {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(360px, 92vw);
-    padding: 1rem;
+  /* Shechen export help dialog */
+  .help-dialog {
+    width: min(960px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    margin: auto;
+    padding: 0;
     background-color: var(--color-canvas-surface);
+    color: var(--color-ink);
     border: 1px solid var(--color-canvas-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-floating);
-    z-index: 20;
-    text-align: left;
-    animation: fade-in 200ms ease-out;
+  }
+  .help-dialog[open] { animation: fade-in 200ms ease-out; }
+  .help-dialog::backdrop {
+    background-color: rgba(28, 25, 23, 0.5);
+    backdrop-filter: blur(2px);
+  }
+  .help-dialog__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
   }
 
   /* Segmented radio pill buttons */
