@@ -143,6 +143,17 @@ class PdfGenerationTest < ActionDispatch::IntegrationTest
     assert_downloadable(pdf)
   end
 
+  test "should ignore uploaded files when regenerating an existing PDF" do
+    upload_pdf("sample.pdf", PRESETS.fetch(:standard_a4))
+    pdf = Pdf.last
+    stray = fixture_file_upload("single_page_a.pdf", "application/pdf")
+
+    patch pdf_path(pdf), params: { pdf: PRESETS.fetch(:standard_a3).merge(files: [ stray ]) }
+
+    assert_redirected_to edit_pdf_path(pdf)
+    assert_equal "A3", pdf.reload.paper_size
+  end
+
   test "should show the regenerate button when editing an existing PDF" do
     upload_pdf("sample.pdf", PRESETS.fetch(:standard_a4))
     follow_redirect!

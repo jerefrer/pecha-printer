@@ -38,7 +38,7 @@ class PdfsController < ApplicationController
 
   def update
     @pdf = find_pdf
-    if @pdf.update(pdf_params)
+    if @pdf.update(pdf_params.except(:files))
       result = process_pdf(@pdf)
       if result.success?
         flash[:notice] = t("pdf.flash.reprocessed")
