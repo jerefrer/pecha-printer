@@ -8,6 +8,10 @@ fr:
   chip:
     replace_aria: "Choisir un autre fichier"
     remove_aria: "Retirer le fichier"
+    merged_more:
+      one: "+ 1 autre"
+      other: "+ %{count} autres"
+    merged_order: "Fusionnés dans cet ordre : %{names}"
   presets:
     label: "Choisis un style"
     standard_a4:
@@ -78,4 +82,5 @@ fr:
       crop_row_incomplete: "Une rangée de marques de coupe est incomplète (une marque gauche ou droite manque). Vérifie que le PDF source a été exporté avec des marques de coupe sur chaque bord."
       no_crop_marks: "Aucune marque de coupe détectée sur la première page. Active « Show crop marks » lors de l'export depuis TibetDoc, ou choisis un preset qui ne repose pas sur la détection des marques de coupe."
       no_pages: "Ce PDF semble vide ou illisible."
+      merge_failed: "Les PDF n'ont pas pu être fusionnés. Vérifie que chaque fichier est un PDF valide et non protégé par mot de passe."
       tool_failed: "Le traitement du PDF a échoué dans un outil interne. Détail technique : %{detail}"

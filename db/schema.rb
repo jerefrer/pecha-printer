@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_04_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_000000) do
   create_table "pdfs", force: :cascade do |t|
     t.string "file"
     t.string "paper_size"
@@ -23,6 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_04_210000) do
     t.boolean "two_sided_flipped", default: true, null: false
     t.string "token", null: false
     t.boolean "crop_from_marks", default: false, null: false
+    t.text "source_filenames"
     t.index ["token"], name: "index_pdfs_on_token", unique: true
   end
 end

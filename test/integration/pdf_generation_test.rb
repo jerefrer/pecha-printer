@@ -172,6 +172,50 @@ class PdfGenerationTest < ActionDispatch::IntegrationTest
     assert_select "[role=alert]", /could not be uploaded/
   end
 
+  test "should merge every uploaded PDF in the submitted order when several files are uploaded" do
+    upload_pdfs(%w[single_page_b.pdf single_page_a.pdf], PRESETS[:standard_a4].merge(two_sided_flipped: "0"))
+
+    assert_generated("A4")
+    pdf = Pdf.last
+    assert_equal %w[single_page_b.pdf single_page_a.pdf], pdf.source_filenames
+    assert_equal 2, page_count(pdf.file.path)
+    assert_equal "single_page_b.pdf", pdf.file.identifier
+  end
+
+  test "should keep a single upload unchanged when only one file is sent" do
+    upload_pdf("sample.pdf", PRESETS.fetch(:standard_a4))
+
+    assert_generated("A4")
+    assert_equal [], Pdf.last.source_filenames
+    assert_equal 6, page_count(Pdf.last.file.path)
+  end
+
+  test "should show the merge error when one of the files is not a PDF" do
+    not_a_pdf = Rack::Test::UploadedFile.new(StringIO.new("just text"), "application/pdf", original_filename: "notes.pdf")
+    files = [ fixture_file_upload("single_page_a.pdf", "application/pdf"), not_a_pdf ]
+
+    assert_no_difference "Pdf.count" do
+      post pdfs_path, params: { pdf: PRESETS.fetch(:standard_a4).merge(files: files) }
+    end
+
+    assert_redirected_to root_path
+    follow_redirect!
+    assert_select "[role=alert]", /could not be merged/
+  end
+
+  test "should list the merged files in order when editing a merged PDF" do
+    upload_pdfs(%w[single_page_b.pdf single_page_a.pdf], PRESETS.fetch(:standard_a4))
+    follow_redirect!
+
+    assert_select "[data-test=merged-files]", /single_page_b\.pdf.*single_page_a\.pdf/m
+  end
+
+  test "should accept several files when showing the upload form" do
+    get root_path
+
+    assert_select "input[type=file][multiple][name='pdf[files][]']"
+  end
+
   test "should redirect with an error when downloading an unknown token" do
     get download_pdf_path("doesnotexist")
 
@@ -189,8 +233,16 @@ class PdfGenerationTest < ActionDispatch::IntegrationTest
   private
 
   def upload_pdf(fixture, options)
-    file = fixture_file_upload(fixture, "application/pdf")
-    post pdfs_path, params: { pdf: options.merge(file: file) }
+    upload_pdfs([ fixture ], options)
+  end
+
+  def upload_pdfs(fixtures, options)
+    files = fixtures.map { |name| fixture_file_upload(name, "application/pdf") }
+    post pdfs_path, params: { pdf: options.merge(files: files) }
+  end
+
+  def page_count(path)
+    `pdfinfo #{Shellwords.escape(path)}`[/Pages:\s+(\d+)/, 1].to_i
   end
 
   def assert_generated(paper)

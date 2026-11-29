@@ -1,4 +1,5 @@
 require "stacked_pdf_generator"
+require "tmpdir"
 
 class PdfsController < ApplicationController
   rescue_from ActiveRecord::RecordNotFound do
@@ -11,20 +12,28 @@ class PdfsController < ApplicationController
   end
 
   def create
-    @pdf = Pdf.new(pdf_params)
-    if @pdf.save
-      result = process_pdf(@pdf)
-      if result.success?
-        flash[:notice] = t("pdf.flash.processed")
-        redirect_to [ :edit, @pdf ]
+    # The merged PDF is written to a temporary directory; CarrierWave copies
+    # it into its own storage when the record is saved.
+    Dir.mktmpdir("pecha-merge") do |merge_dir|
+      @pdf = Pdf.new(pdf_params.except(:files))
+      assign_uploads(@pdf, uploaded_files, merge_dir)
+      if @pdf.save
+        result = process_pdf(@pdf)
+        if result.success?
+          flash[:notice] = t("pdf.flash.processed")
+          redirect_to [ :edit, @pdf ]
+        else
+          flash[:alert] = PdfErrorTranslator.call(result.message)
+          redirect_to root_path
+        end
       else
-        flash[:alert] = PdfErrorTranslator.call(result.message)
+        flash[:alert] = t("pdf.flash.upload_failed")
         redirect_to root_path
       end
-    else
-      flash[:alert] = t("pdf.flash.upload_failed")
-      redirect_to root_path
     end
+  rescue PdfMerger::Error => e
+    flash[:alert] = PdfErrorTranslator.call(e.message)
+    redirect_to root_path
   end
 
   def update
@@ -60,8 +69,8 @@ class PdfsController < ApplicationController
 
   def pdf_params
     permitted = params.require(:pdf).permit(
-      :file, :pages_per_sheet, :paper_size, :portrait, :pages_per_sheet, :autoscale, :sheet_margins,
-      :two_sided_flipped, :crop_from_marks
+      :pages_per_sheet, :paper_size, :portrait, :pages_per_sheet, :autoscale, :sheet_margins,
+      :two_sided_flipped, :crop_from_marks, files: []
     )
 
     # Clean up any empty border values
@@ -69,6 +78,22 @@ class PdfsController < ApplicationController
     permitted[:sheet_margins] = nil if permitted[:sheet_margins].blank?
 
     permitted
+  end
+
+  def uploaded_files
+    Array(pdf_params[:files]).select { |file| file.respond_to?(:original_filename) }
+  end
+
+  # One file is stored as is. Several files are merged in the order they were
+  # submitted (the browser sends them in the order shown in the list), and the
+  # merged PDF is named after the first one.
+  def assign_uploads(pdf, files, merge_dir)
+    return pdf.file = files.first if files.size <= 1
+
+    merged_path = File.join(merge_dir, "#{File.basename(files.first.original_filename, '.*')}.pdf")
+    PdfMerger.call(paths: files.map { |file| file.tempfile.path }, output_path: merged_path)
+    pdf.file = File.open(merged_path)
+    pdf.source_filenames = files.map(&:original_filename)
   end
 
   def process_pdf(pdf)

@@ -8,6 +8,10 @@ en:
   chip:
     replace_aria: "Choose another file"
     remove_aria: "Remove file"
+    merged_more:
+      one: "+ 1 other"
+      other: "+ %{count} others"
+    merged_order: "Merged in this order: %{names}"
   presets:
     label: "Choose a style"
     standard_a4:
@@ -78,4 +82,5 @@ en:
       crop_row_incomplete: "A row of crop marks is incomplete (a left or right mark is missing). Check that the source PDF was exported with crop marks on every edge."
       no_crop_marks: "No crop marks were detected on the first page. Enable \"Show crop marks\" when exporting from TibetDoc, or pick a preset that doesn't rely on crop-mark detection."
       no_pages: "This PDF appears to be empty or unreadable."
+      merge_failed: "The PDFs could not be merged. Check that every file is a valid PDF and is not password-protected."
       tool_failed: "PDF processing failed in an internal tool. Technical detail: %{detail}"

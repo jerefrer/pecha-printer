@@ -1,6 +1,9 @@
 class Pdf < ApplicationRecord
   mount_uploader :file, PdfFileUploader
 
+  # Original names of the uploaded PDFs, in merge order. Empty for single uploads.
+  serialize :source_filenames, coder: JSON, type: Array
+
   before_create :generate_token
 
   validates_presence_of :file

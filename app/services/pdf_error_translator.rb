@@ -16,6 +16,8 @@ module PdfErrorTranslator
       I18n.t("pdf.errors.no_crop_marks")
     when /PDF has no pages/, /Unable to determine page count/
       I18n.t("pdf.errors.no_pages")
+    when /\Apdfunite failed/
+      I18n.t("pdf.errors.merge_failed")
     when /\A(pdfjam|podofocrop|pdfinfo) failed/
       I18n.t("pdf.errors.tool_failed", detail: message)
     else

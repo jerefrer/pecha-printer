@@ -47,7 +47,17 @@
         <% if @pdf.persisted? %>
           <div class="card flex items-center gap-3 px-4 py-3 animate-chip-in">
             <%= lucide_icon "file-text", class: "w-5 h-5 text-accent shrink-0" %>
-            <span class="flex-1 font-semibold text-sm break-all"><%= @pdf.file.identifier %></span>
+            <% if @pdf.source_filenames.size > 1 %>
+              <span class="flex-1 min-w-0 text-sm">
+                <span class="font-semibold break-all"><%= @pdf.source_filenames.first %></span>
+                <span class="font-semibold text-ink-muted"><%= t("chip.merged_more", count: @pdf.source_filenames.size - 1) %></span>
+                <span class="block text-xs text-ink-muted mt-0.5 break-all" data-test="merged-files">
+                  <%= t("chip.merged_order", names: @pdf.source_filenames.join(", ")) %>
+                </span>
+              </span>
+            <% else %>
+              <span class="flex-1 font-semibold text-sm break-all"><%= @pdf.file.identifier %></span>
+            <% end %>
             <%= link_to new_pdf_path,
                   class: "w-8 h-8 inline-flex items-center justify-center rounded-md text-ink-muted hover:text-red-600 hover:bg-canvas-hover transition-colors",
                   aria: { label: t("chip.replace_aria") } do %>
@@ -59,8 +69,9 @@
             <%= lucide_icon "upload-cloud", class: "w-8 h-8 dropzone-icon animate-float" %>
             <div class="text-base font-semibold mt-1"><%= t("dropzone.primary") %></div>
             <div class="text-xs text-ink-muted"><%= t("dropzone.secondary") %></div>
-            <%= form.file_field :file,
+            <%= form.file_field :files,
                   accept: "application/pdf",
+                  multiple: true,
                   class: "absolute inset-0 opacity-0 cursor-pointer",
                   data: { dropzone_target: "fileInput" } %>
           </div>
