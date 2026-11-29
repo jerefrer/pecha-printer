@@ -38,7 +38,11 @@
             data: {
               controller: "margins preset dropzone custom-panel",
               action: "submit->margins#submitForm",
-              preset_persisted_value: @pdf.persisted?
+              preset_persisted_value: @pdf.persisted?,
+              dropzone_count_one_value: t("files.count.one"),
+              dropzone_count_other_value: t("files.count.other"),
+              dropzone_sorted_value: t("files.sorted_by_name"),
+              dropzone_custom_value: t("files.custom_order")
             } do |form| %>
 
         <%= form.hidden_field :sheet_margins, data: { margins_target: "form" } %>
@@ -65,7 +69,9 @@
             <% end %>
           </div>
         <% else %>
-          <div data-dropzone-target="dropzone" class="dropzone">
+          <div data-dropzone-target="dropzone"
+               class="dropzone"
+               data-action="dragover->dropzone#dragOver dragleave->dropzone#dragLeave drop->dropzone#drop">
             <%= lucide_icon "upload-cloud", class: "w-8 h-8 dropzone-icon animate-float" %>
             <div class="text-base font-semibold mt-1"><%= t("dropzone.primary") %></div>
             <div class="text-xs text-ink-muted"><%= t("dropzone.secondary") %></div>
@@ -76,17 +82,57 @@
                   data: { dropzone_target: "fileInput" } %>
           </div>
 
-          <div class="card flex items-center gap-3 px-4 py-3 animate-chip-in"
-               data-dropzone-target="chip" hidden>
-            <%= lucide_icon "file-text", class: "w-5 h-5 text-accent shrink-0" %>
-            <span class="flex-1 font-semibold text-sm break-all" data-dropzone-target="chipName"></span>
-            <span class="text-xs text-ink-muted shrink-0" data-dropzone-target="chipSize"></span>
-            <button type="button"
-                    class="w-8 h-8 inline-flex items-center justify-center rounded-md text-ink-muted hover:text-red-600 hover:bg-canvas-hover transition-colors"
-                    data-action="click->dropzone#remove"
-                    aria-label="<%= t('chip.remove_aria') %>">
-              <%= lucide_icon "x", class: "w-4 h-4" %>
-            </button>
+          <div class="card file-list animate-chip-in"
+               data-dropzone-target="list"
+               data-action="dragover->dropzone#dragOver dragleave->dropzone#dragLeave drop->dropzone#drop"
+               hidden>
+            <div class="file-list__header" data-dropzone-target="header">
+              <span class="font-semibold text-sm" data-dropzone-target="count"></span>
+              <span class="flex-1 min-w-0 text-xs text-ink-muted" data-dropzone-target="order"></span>
+              <button type="button" class="file-list__link" data-dropzone-target="sortButton" data-action="click->dropzone#sortByName">
+                <%= t("files.sort_button") %>
+              </button>
+            </div>
+            <ol class="file-list__items"
+                data-dropzone-target="items"
+                data-action="dragstart->dropzone#rowDragStart dragover->dropzone#rowDragOver drop->dropzone#rowDrop dragend->dropzone#rowDragEnd"></ol>
+            <div class="file-list__footer">
+              <button type="button" class="file-list__link" data-action="click->dropzone#openAddPicker">
+                <%= lucide_icon "plus", class: "w-3.5 h-3.5" %>
+                <%= t("files.add") %>
+              </button>
+              <input type="file" accept="application/pdf" multiple hidden
+                     data-dropzone-target="addInput" data-action="change->dropzone#addPicked">
+            </div>
+          </div>
+
+          <template data-dropzone-target="rowTemplate">
+            <li class="file-list__row">
+              <span class="file-list__grip" data-reorder aria-hidden="true"><%= lucide_icon "grip-vertical", class: "w-4 h-4" %></span>
+              <span class="file-list__position" data-reorder data-field="position"></span>
+              <%= lucide_icon "file-text", class: "w-5 h-5 text-accent shrink-0" %>
+              <span class="flex-1 min-w-0 font-semibold text-sm break-all" data-field="name"></span>
+              <span class="text-xs text-ink-muted shrink-0" data-field="size"></span>
+              <button type="button" class="file-list__icon" data-reorder data-field="up" data-action="click->dropzone#moveUp" aria-label="<%= t('files.move_up_aria') %>">
+                <%= lucide_icon "chevron-up", class: "w-4 h-4" %>
+              </button>
+              <button type="button" class="file-list__icon" data-reorder data-field="down" data-action="click->dropzone#moveDown" aria-label="<%= t('files.move_down_aria') %>">
+                <%= lucide_icon "chevron-down", class: "w-4 h-4" %>
+              </button>
+              <button type="button" class="file-list__icon file-list__icon--remove" data-action="click->dropzone#remove" aria-label="<%= t('chip.remove_aria') %>">
+                <%= lucide_icon "x", class: "w-4 h-4" %>
+              </button>
+            </li>
+          </template>
+
+          <div class="duplex-warning" data-dropzone-target="warning" role="note" hidden>
+            <%= lucide_icon "triangle-alert", class: "w-4 h-4 shrink-0 mt-0.5" %>
+            <div>
+              <p class="m-0"><%= t("files.duplex_warning") %></p>
+              <button type="button" class="duplex-warning__button" data-action="click->dropzone#uncheckTwoSided">
+                <%= t("files.uncheck_duplex") %>
+              </button>
+            </div>
           </div>
         <% end %>
 

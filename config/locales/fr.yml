@@ -3,7 +3,7 @@ fr:
     title: "Pecha Printer"
     tagline: "Génère un PDF prêt à imprimer en mode pecha à découper et à empiler."
   dropzone:
-    primary: "Glisse un PDF ici"
+    primary: "Glisse un ou plusieurs PDF ici"
     secondary: "ou clique pour parcourir"
   chip:
     replace_aria: "Choisir un autre fichier"
@@ -12,6 +12,18 @@ fr:
       one: "+ 1 autre"
       other: "+ %{count} autres"
     merged_order: "Fusionnés dans cet ordre : %{names}"
+  files:
+    count:
+      one: "1 fichier"
+      other: "%{count} fichiers"
+    sorted_by_name: "triés par nom"
+    custom_order: "ordre personnalisé"
+    sort_button: "Trier par nom"
+    add: "Ajouter des fichiers"
+    move_up_aria: "Monter"
+    move_down_aria: "Descendre"
+    duplex_warning: "Recto-verso est coché : les pages seront réparties devant et derrière la feuille. Pour avoir toutes les pages l'une sous l'autre sur une seule face, décoche-le."
+    uncheck_duplex: "Décocher recto-verso"
   presets:
     label: "Choisis un style"
     standard_a4:

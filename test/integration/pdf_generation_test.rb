@@ -216,6 +216,14 @@ class PdfGenerationTest < ActionDispatch::IntegrationTest
     assert_select "input[type=file][multiple][name='pdf[files][]']"
   end
 
+  test "should render the reorderable file list and the two-sided warning when showing the upload form" do
+    get root_path(locale: "fr")
+
+    assert_select "template[data-dropzone-target=rowTemplate] [data-action*='dropzone#moveUp']"
+    assert_select "[data-dropzone-target=warning][hidden]", /Recto-verso est coché/
+    assert_select ".dropzone", /Glisse un ou plusieurs PDF ici/
+  end
+
   test "should redirect with an error when downloading an unknown token" do
     get download_pdf_path("doesnotexist")
 

@@ -3,7 +3,7 @@ en:
     title: "Pecha Printer"
     tagline: "Generate a print-ready PDF in pecha layout, cut and stack."
   dropzone:
-    primary: "Drop a PDF here"
+    primary: "Drop one or more PDFs here"
     secondary: "or click to browse"
   chip:
     replace_aria: "Choose another file"
@@ -12,6 +12,18 @@ en:
       one: "+ 1 other"
       other: "+ %{count} others"
     merged_order: "Merged in this order: %{names}"
+  files:
+    count:
+      one: "1 file"
+      other: "%{count} files"
+    sorted_by_name: "sorted by name"
+    custom_order: "custom order"
+    sort_button: "Sort by name"
+    add: "Add files"
+    move_up_aria: "Move up"
+    move_down_aria: "Move down"
+    duplex_warning: "Two-sided is checked, so the pages will be split between the front and the back of the sheet. To get every page one under the other on a single side, uncheck it."
+    uncheck_duplex: "Uncheck two-sided"
   presets:
     label: "Choose a style"
     standard_a4:
